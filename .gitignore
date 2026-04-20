@@ -1,0 +1,9 @@
+.claude/settings.json
+.claude/settings.local.json
+node_modules
+dist
+.env
+*.db
+*.db-journal
+apps/frontend/dist
+
