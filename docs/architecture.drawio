@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="TeamFlow Architecture" id="teamflow-arch">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1"
+                  tooltips="1" connect="1" arrows="1" fold="1" page="1"
+                  pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ─────────────────────────────────────────
+             TITLE
+        ───────────────────────────────────────── -->
+        <mxCell id="title" value="TeamFlow — System Architecture"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;
+                 verticalAlign=middle;whiteSpace=wrap;rounded=0;
+                 fontSize=20;fontStyle=1;fontColor=#1a1a2e;"
+          vertex="1" parent="1">
+          <mxGeometry x="440" y="20" width="580" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             BROWSER
+        ───────────────────────────────────────── -->
+        <mxCell id="browser" value="&lt;b&gt;Browser&lt;/b&gt;"
+          style="shape=mxgraph.cisco.computers_and_peripherals.pc;
+                 fillColor=#dae8fc;strokeColor=#6c8ebf;
+                 html=1;align=center;verticalAlign=top;
+                 spacingTop=4;fontSize=12;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="30" y="430" width="100" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             FRONTEND CONTAINER
+        ───────────────────────────────────────── -->
+        <mxCell id="fe" value="&lt;b&gt;Frontend&lt;/b&gt;  —  React 18 · Vite · TypeScript · Tailwind"
+          style="swimlane;startSize=36;
+                 fillColor=#fffde7;strokeColor=#f9a825;
+                 fontColor=#333;fontSize=13;fontStyle=1;
+                 rounded=1;arcSize=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="175" y="80" width="430" height="760" as="geometry" />
+        </mxCell>
+
+        <!-- FE: UI Layer label -->
+        <mxCell id="fe_ui_lbl" value="UI Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="44" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_pages" value="&lt;b&gt;Pages&lt;/b&gt;&lt;br&gt;src/pages/"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#fff9c4;strokeColor=#f9a825;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="64" width="185" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_comp" value="&lt;b&gt;Components&lt;/b&gt;&lt;br&gt;src/components/"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#fff9c4;strokeColor=#f9a825;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="225" y="64" width="185" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- FE: State Layer label -->
+        <mxCell id="fe_state_lbl" value="State Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="124" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_rq" value="&lt;b&gt;React Query v5&lt;/b&gt;&lt;br&gt;useQuery · useMutation&lt;br&gt;Server state"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="144" width="185" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_zustand" value="&lt;b&gt;Zustand&lt;/b&gt;&lt;br&gt;src/stores/&lt;br&gt;Client state"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="225" y="144" width="185" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- FE: Transport Layer label -->
+        <mxCell id="fe_transport_lbl" value="Transport Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="224" width="120" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_axios" value="&lt;b&gt;API Client&lt;/b&gt;  —  src/api/client.ts&lt;br&gt;Axios + JWT interceptor + 401 redirect"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="244" width="390" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- FE: Auth -->
+        <mxCell id="fe_auth_lbl" value="Auth / Forms"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="309" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_cookie" value="&lt;b&gt;HTTP-only Cookie&lt;/b&gt;&lt;br&gt;JWT — never localStorage"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="329" width="185" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_forms" value="&lt;b&gt;Forms&lt;/b&gt;&lt;br&gt;react-hook-form + Zod resolver"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="225" y="329" width="185" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- FE: Tooling -->
+        <mxCell id="fe_tooling_lbl" value="Tooling"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="394" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_test" value="&lt;b&gt;Vitest + Testing Library + MSW&lt;/b&gt;  ·  Coverage ≥ 70%"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f5f5f5;strokeColor=#999;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="414" width="390" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe_vite" value="&lt;b&gt;Vite Build&lt;/b&gt;  →  dist/  (served via nginx / CDN)"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f5f5f5;strokeColor=#999;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="469" width="390" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- FE: ESLint / Prettier -->
+        <mxCell id="fe_lint" value="ESLint + Prettier  ·  shared config from packages/eslint-config"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f5f5f5;strokeColor=#999;fontSize=11;"
+          vertex="1" parent="fe">
+          <mxGeometry x="20" y="524" width="390" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             PACKAGES/TYPES (centre bottom)
+        ───────────────────────────────────────── -->
+        <mxCell id="types" value="&lt;b&gt;packages/types&lt;/b&gt;  —  Shared TypeScript Interfaces + Zod Schemas&lt;br&gt;Single source of truth for all request / response shapes — imported by Frontend &amp; Backend"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#e1d5e7;strokeColor=#9673a6;
+                 fontSize=12;fontStyle=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="900" width="660" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             BACKEND CONTAINER
+        ───────────────────────────────────────── -->
+        <mxCell id="be" value="&lt;b&gt;Backend&lt;/b&gt;  —  Node.js 20 · Express 5 · TypeScript · Prisma"
+          style="swimlane;startSize=36;
+                 fillColor=#e8f4fd;strokeColor=#2196F3;
+                 fontColor=#333;fontSize=13;fontStyle=1;
+                 rounded=1;arcSize=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="430" height="760" as="geometry" />
+        </mxCell>
+
+        <!-- BE: HTTP Layer -->
+        <mxCell id="be_http_lbl" value="HTTP Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="44" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_routes" value="&lt;b&gt;Routes&lt;/b&gt;  —  src/routes/&lt;br&gt;Maps HTTP verbs → middleware chain → controller&lt;br&gt;Router({ mergeParams: true }) for nested routes"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#bbdefb;strokeColor=#2196F3;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="64" width="390" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- BE: Middleware Layer -->
+        <mxCell id="be_mw_lbl" value="Middleware Layer  (runs in this order)"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="139" width="220" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_mw_auth" value="&lt;b&gt;1. authenticate&lt;/b&gt;&lt;br&gt;Verify JWT · set req.userId"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="159" width="118" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_mw_role" value="&lt;b&gt;2. requireRole&lt;/b&gt;&lt;br&gt;ADMIN / MEMBER check"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="148" y="159" width="118" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_mw_body" value="&lt;b&gt;3. validateBody&lt;/b&gt;&lt;br&gt;Zod schema validation"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="276" y="159" width="134" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- BE: Controller Layer -->
+        <mxCell id="be_ctrl_lbl" value="Controller Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="229" width="120" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_ctrl" value="&lt;b&gt;Controllers&lt;/b&gt;  —  src/controllers/&lt;br&gt;Parse req → call one service method → return { data, error }&lt;br&gt;Zero business logic — no if-statements beyond input parsing"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="249" width="390" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- BE: Service Layer -->
+        <mxCell id="be_svc_lbl" value="Service Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="324" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_svc" value="&lt;b&gt;Services&lt;/b&gt;  —  src/services/&lt;br&gt;All business logic · RBAC re-check · typed errors&lt;br&gt;prisma.$transaction for multi-step writes"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="344" width="390" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- BE: Repository Layer -->
+        <mxCell id="be_repo_lbl" value="Repository Layer"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="419" width="120" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_repo" value="&lt;b&gt;Repositories&lt;/b&gt;  —  src/repositories/&lt;br&gt;All Prisma queries · scoped by workspaceId · take limits enforced&lt;br&gt;select fields explicitly — never return full rows"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="439" width="390" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- BE: Error Handler -->
+        <mxCell id="be_err_lbl" value="Error Handler"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="514" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_err" value="&lt;b&gt;Global Error Handler&lt;/b&gt;  —  src/middleware/errorHandler.ts&lt;br&gt;Maps typed errors → 400 · 401 · 403 · 404 · 409"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="534" width="390" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- BE: Tooling -->
+        <mxCell id="be_tooling_lbl" value="Tooling"
+          style="text;html=1;strokeColor=none;fillColor=none;
+                 align=left;fontSize=10;fontStyle=3;fontColor=#888;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="599" width="60" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_test" value="&lt;b&gt;Jest + Supertest&lt;/b&gt;  ·  real test DB  ·  Coverage ≥ 80%"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f5f5f5;strokeColor=#999;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="619" width="390" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be_build" value="&lt;b&gt;tsc Build&lt;/b&gt;  →  dist/  (node dist/index.js  or  pm2 / Docker)"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#f5f5f5;strokeColor=#999;fontSize=11;"
+          vertex="1" parent="be">
+          <mxGeometry x="20" y="669" width="390" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             DATABASE
+        ───────────────────────────────────────── -->
+        <mxCell id="db_container" value="&lt;b&gt;Database&lt;/b&gt;  —  Prisma ORM"
+          style="swimlane;startSize=36;
+                 fillColor=#f5f5f5;strokeColor=#607D8B;
+                 fontColor=#333;fontSize=12;fontStyle=1;
+                 rounded=1;arcSize=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="1190" y="260" width="220" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db_pg" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;Production"
+          style="shape=cylinder3;whiteSpace=wrap;html=1;
+                 fillColor=#1565C0;strokeColor=#0D47A1;
+                 fontColor=#ffffff;fontSize=12;fontStyle=1;"
+          vertex="1" parent="db_container">
+          <mxGeometry x="35" y="50" width="150" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db_sqlite" value="&lt;b&gt;SQLite&lt;/b&gt;&lt;br&gt;Development (dev.db)"
+          style="shape=cylinder3;whiteSpace=wrap;html=1;
+                 fillColor=#43A047;strokeColor=#2E7D32;
+                 fontColor=#ffffff;fontSize=11;fontStyle=1;"
+          vertex="1" parent="db_container">
+          <mxGeometry x="35" y="175" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             MCP SERVERS
+        ───────────────────────────────────────── -->
+        <mxCell id="mcp" value="&lt;b&gt;MCP Servers&lt;/b&gt;  —  .mcp.json"
+          style="swimlane;startSize=36;
+                 fillColor=#f5f5f5;strokeColor=#607D8B;
+                 fontColor=#333;fontSize=12;fontStyle=1;
+                 rounded=1;arcSize=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="1190" y="80" width="220" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mcp_gh" value="GitHub MCP&lt;br&gt;PRs · Issues · Comments"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;"
+          vertex="1" parent="mcp">
+          <mxGeometry x="15" y="44" width="190" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mcp_pg" value="PostgreSQL MCP&lt;br&gt;Direct DB query access"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;"
+          vertex="1" parent="mcp">
+          <mxGeometry x="15" y="84" width="190" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mcp_pw" value="Playwright MCP&lt;br&gt;Browser automation / E2E"
+          style="rounded=1;whiteSpace=wrap;html=1;
+                 fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;"
+          vertex="1" parent="mcp">
+          <mxGeometry x="15" y="124" width="190" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ─────────────────────────────────────────
+             ARROWS
+        ───────────────────────────────────────── -->
+
+        <!-- Browser → Frontend -->
+        <mxCell id="e_browser_fe" value="User interaction"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 fontSize=11;strokeColor=#6c8ebf;strokeWidth=2;
+                 exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                 entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" source="browser" target="fe" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend API Client → Backend Routes (REST) -->
+        <mxCell id="e_fe_be" value="REST API  (HTTP / JSON)"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 fontSize=12;fontStyle=1;
+                 strokeColor=#2196F3;strokeWidth=3;
+                 exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                 entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+          edge="1" source="fe_axios" target="be_routes" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Backend internal flow: Routes → Middleware -->
+        <mxCell id="e_routes_mw" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 strokeColor=#555;strokeWidth=1.5;"
+          edge="1" source="be_routes" target="be_mw_auth" parent="be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Middleware → Controllers -->
+        <mxCell id="e_mw_ctrl" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 strokeColor=#555;strokeWidth=1.5;"
+          edge="1" source="be_mw_body" target="be_ctrl" parent="be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Controllers → Services -->
+        <mxCell id="e_ctrl_svc" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 strokeColor=#555;strokeWidth=1.5;"
+          edge="1" source="be_ctrl" target="be_svc" parent="be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Services → Repositories -->
+        <mxCell id="e_svc_repo" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 strokeColor=#555;strokeWidth=1.5;"
+          edge="1" source="be_svc" target="be_repo" parent="be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Repositories → Database (cross-container) -->
+        <mxCell id="e_repo_db" value="Prisma ORM"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 fontSize=11;fontStyle=1;
+                 strokeColor=#43A047;strokeWidth=2;"
+          edge="1" source="be_repo" target="db_container" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- packages/types → Frontend (dashed) -->
+        <mxCell id="e_types_fe" value="TS interfaces"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 fontSize=11;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;
+                 exitX=0;exitY=0.5;exitDx=0;exitDy=0;
+                 entryX=0.5;entryY=1;entryDx=0;entryDy=0;"
+          edge="1" source="types" target="fe" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- packages/types → Backend (dashed) -->
+        <mxCell id="e_types_be" value="Zod schemas + TS interfaces"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                 fontSize=11;dashed=1;strokeColor=#9673a6;strokeWidth=1.5;
+                 exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                 entryX=0.5;entryY=1;entryDx=0;entryDy=0;"
+          edge="1" source="types" target="be" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
