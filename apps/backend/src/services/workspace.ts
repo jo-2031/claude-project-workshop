@@ -27,7 +27,9 @@ export const workspaceService = {
     return workspaceRepository.delete(workspaceId);
   },
 
-  async invite(workspaceId: string, dto: InviteMemberDto) {
+  async invite(workspaceId: string, callerId: string, dto: InviteMemberDto) {
+    const caller = await memberRepository.findOne(workspaceId, callerId);
+    if (!caller || caller.role !== 'ADMIN') throw new Error('Admin access required');
     const user = await userRepository.findByEmail(dto.email);
     if (!user) throw new Error('User not found');
     const existing = await memberRepository.findOne(workspaceId, user.id);
@@ -35,13 +37,17 @@ export const workspaceService = {
     return memberRepository.create(workspaceId, user.id, dto.role);
   },
 
-  async removeMember(workspaceId: string, targetUserId: string) {
+  async removeMember(workspaceId: string, callerId: string, targetUserId: string) {
+    const caller = await memberRepository.findOne(workspaceId, callerId);
+    if (!caller || caller.role !== 'ADMIN') throw new Error('Admin access required');
     const member = await memberRepository.findOne(workspaceId, targetUserId);
     if (!member) throw new Error('Member not found');
     return memberRepository.delete(workspaceId, targetUserId);
   },
 
-  async listMembers(workspaceId: string) {
+  async listMembers(workspaceId: string, userId: string) {
+    const member = await memberRepository.findOne(workspaceId, userId);
+    if (!member) throw new Error('Forbidden');
     return memberRepository.findAllInWorkspace(workspaceId);
   },
 };

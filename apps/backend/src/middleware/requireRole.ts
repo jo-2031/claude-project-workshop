@@ -4,11 +4,11 @@ import { memberRepository } from '../repositories/member';
 
 export function requireRole(role: 'ADMIN' | 'MEMBER') {
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    const { workspaceId } = req.params;
+    const workspaceId = String(req.params.workspaceId);
     const userId = (req as AuthenticatedRequest).userId;
 
     if (!workspaceId) {
-      next();
+      res.status(400).json({ data: null, error: 'workspaceId is required' });
       return;
     }
 

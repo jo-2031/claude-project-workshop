@@ -1,11 +1,11 @@
-import { Router } from 'express';
+import { Router, type IRouter } from 'express';
 import { workspaceController } from '../controllers/workspace';
 import { authenticate } from '../middleware/authenticate';
 import { requireRole } from '../middleware/requireRole';
 import { validateBody } from '../middleware/validateBody';
 import { CreateWorkspaceSchema, InviteMemberSchema } from '@teamflow/types';
 
-export const workspaceRouter = Router();
+export const workspaceRouter: IRouter = Router();
 
 workspaceRouter.use(authenticate);
 

@@ -9,7 +9,11 @@ export const memberRepository = {
   findAllInWorkspace: (workspaceId: string) =>
     prisma.member.findMany({
       where: { workspaceId },
-      include: { user: true },
+      select: {
+        role: true,
+        user: { select: { id: true, name: true, email: true } },
+      },
+      take: 200,
     }),
 
   create: (workspaceId: string, userId: string, role = 'MEMBER') =>

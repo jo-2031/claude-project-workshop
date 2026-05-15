@@ -13,12 +13,13 @@ export interface Task {
   description: string | null;
   projectId: string;
   assigneeId: string | null;
-  assignee?: User;
+  assignee?: User | null;
   status: TaskStatus;
   priority: TaskPriority;
   dueDate: string | null;
   createdAt: string;
   labels?: Label[];
+  comments?: Comment[];
 }
 
 export interface Label {
@@ -40,11 +41,11 @@ export interface Comment {
 export const CreateTaskSchema = z.object({
   title: z.string().min(1).max(500),
   description: z.string().max(5000).optional(),
-  assigneeId: z.string().uuid().nullable().optional(),
+  assigneeId: z.string().nullable().optional(),
   status: TaskStatus.default('TODO'),
   priority: TaskPriority.default('MEDIUM'),
-  dueDate: z.string().datetime().nullable().optional(),
-  labelIds: z.array(z.string().uuid()).optional(),
+  dueDate: z.string().nullable().optional(),
+  labelIds: z.array(z.string()).optional(),
 });
 
 export const UpdateTaskSchema = CreateTaskSchema.partial();
