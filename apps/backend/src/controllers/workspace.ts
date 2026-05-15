@@ -1,64 +1,63 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { workspaceService } from '../services/workspace';
 import { AuthenticatedRequest } from '../middleware/authenticate';
 
+const p = (v: string | string[]) => String(v);
+
 export const workspaceController = {
-  async list(req: Request, res: Response): Promise<void> {
-    const userId = (req as AuthenticatedRequest).userId;
-    const data = await workspaceService.list(userId);
-    res.json({ data, error: null });
+  async list(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const userId = (req as AuthenticatedRequest).userId;
+      const data = await workspaceService.list(userId);
+      res.json({ data, error: null });
+    } catch (err) { next(err); }
   },
 
-  async create(req: Request, res: Response): Promise<void> {
+  async create(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const userId = (req as AuthenticatedRequest).userId;
       const data = await workspaceService.create(userId, req.body);
       res.status(201).json({ data, error: null });
-    } catch (err) {
-      res.status(400).json({ data: null, error: (err as Error).message });
-    }
+    } catch (err) { next(err); }
   },
 
-  async getById(req: Request, res: Response): Promise<void> {
+  async getById(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const userId = (req as AuthenticatedRequest).userId;
-      const data = await workspaceService.getById(req.params.workspaceId, userId);
+      const data = await workspaceService.getById(p(req.params.workspaceId), userId);
       res.json({ data, error: null });
-    } catch {
-      res.status(404).json({ data: null, error: 'Not found' });
-    }
+    } catch (err) { next(err); }
   },
 
-  async delete(req: Request, res: Response): Promise<void> {
+  async delete(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const userId = (req as AuthenticatedRequest).userId;
-      await workspaceService.delete(req.params.workspaceId, userId);
+      await workspaceService.delete(p(req.params.workspaceId), userId);
       res.status(204).send();
-    } catch (err) {
-      res.status(400).json({ data: null, error: (err as Error).message });
-    }
+    } catch (err) { next(err); }
   },
 
-  async invite(req: Request, res: Response): Promise<void> {
+  async invite(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const data = await workspaceService.invite(req.params.workspaceId, req.body);
+      const userId = (req as AuthenticatedRequest).userId;
+      const data = await workspaceService.invite(p(req.params.workspaceId), userId, req.body);
       res.status(201).json({ data, error: null });
-    } catch (err) {
-      res.status(400).json({ data: null, error: (err as Error).message });
-    }
+    } catch (err) { next(err); }
   },
 
-  async removeMember(req: Request, res: Response): Promise<void> {
+  async removeMember(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      await workspaceService.removeMember(req.params.workspaceId, req.params.userId);
+      const userId = (req as AuthenticatedRequest).userId;
+      await workspaceService.removeMember(p(req.params.workspaceId), userId, p(req.params.userId));
       res.status(204).send();
-    } catch (err) {
-      res.status(400).json({ data: null, error: (err as Error).message });
-    }
+    } catch (err) { next(err); }
   },
 
-  async listMembers(req: Request, res: Response): Promise<void> {
-    const data = await workspaceService.listMembers(req.params.workspaceId);
-    res.json({ data, error: null });
+  async listMembers(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const userId = (req as AuthenticatedRequest).userId;
+      const data = await workspaceService.listMembers(p(req.params.workspaceId), userId);
+      res.json({ data, error: null });
+    } catch (err) { next(err); }
   },
 };

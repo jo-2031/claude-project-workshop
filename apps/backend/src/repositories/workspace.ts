@@ -7,6 +7,8 @@ export const workspaceRepository = {
   findAllForUser: (userId: string) =>
     prisma.workspace.findMany({
       where: { members: { some: { userId } } },
+      select: { id: true, name: true, ownerId: true, createdAt: true },
+      take: 100,
     }),
 
   create: (name: string, ownerId: string) =>

@@ -6,7 +6,7 @@ export const projectRepository = {
     prisma.project.findUnique({ where: { id } }),
 
   findAllInWorkspace: (workspaceId: string) =>
-    prisma.project.findMany({ where: { workspaceId } }),
+    prisma.project.findMany({ where: { workspaceId }, take: 100 }),
 
   create: (workspaceId: string, data: CreateProjectDto) =>
     prisma.project.create({ data: { ...data, workspaceId } }),

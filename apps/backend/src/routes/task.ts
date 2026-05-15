@@ -1,10 +1,10 @@
-import { Router } from 'express';
+import { Router, type IRouter } from 'express';
 import { taskController } from '../controllers/task';
 import { authenticate } from '../middleware/authenticate';
 import { validateBody } from '../middleware/validateBody';
 import { CreateTaskSchema, UpdateTaskSchema, CreateCommentSchema } from '@teamflow/types';
 
-export const taskRouter = Router({ mergeParams: true });
+export const taskRouter: IRouter = Router({ mergeParams: true });
 
 taskRouter.use(authenticate);
 

@@ -1,10 +1,15 @@
 import { prisma } from '../lib/prisma';
 import type { CreateTaskDto, UpdateTaskDto } from '@teamflow/types';
 
+const userSelect = { id: true, name: true, email: true };
+
 const taskInclude = {
-  assignee: true,
+  assignee: { select: userSelect },
   taskLabels: { include: { label: true } },
-  comments: { include: { author: true }, orderBy: { createdAt: 'asc' as const } },
+  comments: {
+    include: { author: { select: userSelect } },
+    orderBy: { createdAt: 'asc' as const },
+  },
 };
 
 export const taskRepository = {
@@ -12,7 +17,7 @@ export const taskRepository = {
     prisma.task.findUnique({ where: { id }, include: taskInclude }),
 
   findAllInProject: (projectId: string) =>
-    prisma.task.findMany({ where: { projectId }, include: taskInclude }),
+    prisma.task.findMany({ where: { projectId }, include: taskInclude, take: 100 }),
 
   create: (projectId: string, data: CreateTaskDto) => {
     const { labelIds, ...rest } = data;
