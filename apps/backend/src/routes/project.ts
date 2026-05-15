@@ -1,11 +1,11 @@
-import { Router } from 'express';
+import { Router, type IRouter } from 'express';
 import { projectController } from '../controllers/project';
 import { authenticate } from '../middleware/authenticate';
 import { requireRole } from '../middleware/requireRole';
 import { validateBody } from '../middleware/validateBody';
 import { CreateProjectSchema, UpdateProjectSchema } from '@teamflow/types';
 
-export const projectRouter = Router({ mergeParams: true });
+export const projectRouter: IRouter = Router({ mergeParams: true });
 
 projectRouter.use(authenticate);
 

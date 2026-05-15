@@ -4,13 +4,17 @@ import { memberRepository } from '../repositories/member';
 import { projectRepository } from '../repositories/project';
 
 export const taskService = {
-  async list(projectId: string) {
+  async list(projectId: string, userId: string, workspaceId: string) {
+    const member = await memberRepository.findOne(workspaceId, userId);
+    if (!member) throw new Error('Forbidden');
     return taskRepository.findAllInProject(projectId);
   },
 
-  async create(projectId: string, dto: CreateTaskDto) {
+  async create(projectId: string, userId: string, workspaceId: string, dto: CreateTaskDto) {
+    const member = await memberRepository.findOne(workspaceId, userId);
+    if (!member) throw new Error('Forbidden');
     const project = await projectRepository.findById(projectId);
-    if (!project) throw new Error('Project not found');
+    if (!project || project.workspaceId !== workspaceId) throw new Error('Project not found');
     return taskRepository.create(projectId, dto);
   },
 

@@ -1,22 +1,25 @@
 import type { Task, CreateTaskDto, UpdateTaskDto, Comment, CreateCommentDto, ApiResponse } from '@teamflow/types';
 import client from './client';
 
+const base = (workspaceId: string, projectId: string) =>
+  `/workspaces/${workspaceId}/projects/${projectId}/tasks`;
+
 export const tasksApi = {
-  list: (projectId: string) =>
-    client.get<ApiResponse<Task[]>>(`/projects/${projectId}/tasks`).then((r) => r.data),
+  list: (workspaceId: string, projectId: string) =>
+    client.get<ApiResponse<Task[]>>(base(workspaceId, projectId)).then((r) => r.data),
 
-  create: (projectId: string, dto: CreateTaskDto) =>
-    client.post<ApiResponse<Task>>(`/projects/${projectId}/tasks`, dto).then((r) => r.data),
+  create: (workspaceId: string, projectId: string, dto: CreateTaskDto) =>
+    client.post<ApiResponse<Task>>(base(workspaceId, projectId), dto).then((r) => r.data),
 
-  update: (projectId: string, taskId: string, dto: UpdateTaskDto) =>
-    client.patch<ApiResponse<Task>>(`/projects/${projectId}/tasks/${taskId}`, dto).then((r) => r.data),
+  update: (workspaceId: string, projectId: string, taskId: string, dto: UpdateTaskDto) =>
+    client.patch<ApiResponse<Task>>(`${base(workspaceId, projectId)}/${taskId}`, dto).then((r) => r.data),
 
-  delete: (projectId: string, taskId: string) =>
-    client.delete(`/projects/${projectId}/tasks/${taskId}`),
+  delete: (workspaceId: string, projectId: string, taskId: string) =>
+    client.delete(`${base(workspaceId, projectId)}/${taskId}`),
 
-  addComment: (projectId: string, taskId: string, dto: CreateCommentDto) =>
-    client.post<ApiResponse<Comment>>(`/projects/${projectId}/tasks/${taskId}/comments`, dto).then((r) => r.data),
+  addComment: (workspaceId: string, projectId: string, taskId: string, dto: CreateCommentDto) =>
+    client.post<ApiResponse<Comment>>(`${base(workspaceId, projectId)}/${taskId}/comments`, dto).then((r) => r.data),
 
-  deleteComment: (projectId: string, taskId: string, commentId: string) =>
-    client.delete(`/projects/${projectId}/tasks/${taskId}/comments/${commentId}`),
+  deleteComment: (workspaceId: string, projectId: string, taskId: string, commentId: string) =>
+    client.delete(`${base(workspaceId, projectId)}/${taskId}/comments/${commentId}`),
 };
